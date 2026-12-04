@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { SECTION_IDS } from "../sections";
 import {
   categories,
@@ -236,13 +236,14 @@ export function createPortfolioTools({ navigate, openProject }) {
 
 /**
  * Registers imperative WebMCP tools on document.modelContext (or navigator.modelContext)
- * immediately on mount so browser agents discover them on page load.
+ * in the same commit that first paints the page. A layout effect (not useEffect) means no
+ * observer can see the declarative contact form registered while these 5 tools are still missing.
  */
 export function useWebMCP({ navigate, openProject }) {
   const actionsRef = useRef({ navigate, openProject });
   actionsRef.current = { navigate, openProject };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const modelContext =
       (typeof document !== "undefined" && document.modelContext) ||
       (typeof navigator !== "undefined" && navigator.modelContext);
