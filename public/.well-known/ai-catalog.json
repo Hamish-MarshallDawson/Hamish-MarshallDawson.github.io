@@ -1,0 +1,59 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Hamish Marshall Dawson",
+    "identifier": "did:web:hamishmarshalldawson.com",
+    "url": "https://hamishmarshalldawson.com",
+    "documentationUrl": "https://hamishmarshalldawson.com/docs/api/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:hamishmarshalldawson.com:portfolio:mcp-server",
+      "displayName": "Portfolio MCP Server",
+      "description": "Read-only Model Context Protocol server exposing profile details, projects, experience, education, hackathons, and toolkit.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://hamishmarshalldawson.com/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "What AI and robotics projects has Hamish Marshall Dawson built?",
+        "Get Hamish Marshall Dawson's work experience and STMicroelectronics internship metrics",
+        "Check Hamish Marshall Dawson's education, research publications, and availability"
+      ]
+    },
+    {
+      "identifier": "urn:air:hamishmarshalldawson.com:portfolio:openapi",
+      "displayName": "Portfolio OpenAPI Specification",
+      "description": "OpenAPI 3.1 specification for the static JSON portfolio endpoints, Markdown endpoint, and MCP endpoint.",
+      "type": "application/openapi+json",
+      "url": "https://hamishmarshalldawson.com/api/openapi.json",
+      "representativeQueries": [
+        "Fetch structured JSON of Hamish Marshall Dawson's portfolio and projects",
+        "Inspect API endpoints available on hamishmarshalldawson.com",
+        "Check portfolio API health status and schema"
+      ]
+    },
+    {
+      "identifier": "urn:air:hamishmarshalldawson.com:portfolio:agent-skills",
+      "displayName": "Portfolio Agent Skills Index",
+      "description": "Agent Skills Discovery v0.2.0 index providing verified SKILL.md instructions for researching Hamish's portfolio and contacting him.",
+      "type": "application/json",
+      "url": "https://hamishmarshalldawson.com/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "How should an AI agent query Hamish Marshall Dawson's portfolio?",
+        "Find verified agent skills for researching or contacting Hamish",
+        "Get instructions for interacting with hamishmarshalldawson.com"
+      ]
+    },
+    {
+      "identifier": "urn:air:hamishmarshalldawson.com:portfolio:markdown-profile",
+      "displayName": "Portfolio Markdown Profile",
+      "description": "Full Markdown rendering of Hamish Marshall Dawson's portfolio, CV summary, projects, and machine-readable links.",
+      "type": "text/markdown",
+      "url": "https://hamishmarshalldawson.com/index.md",
+      "representativeQueries": [
+        "Read Hamish Marshall Dawson's full portfolio as markdown",
+        "Summarise Hamish's British HCI 2026 paper and dissertation",
+        "Get Hamish Marshall Dawson's contact links and graduate role availability"
+      ]
+    }
+  ]
+}

@@ -209,7 +209,14 @@ export function Contact() {
             <p className="rw-sig u-micro">{profile.location}</p>
           </aside>
 
-          <form className={formClass.join(" ")} noValidate onSubmit={onSubmit} aria-labelledby="rw-form-title">
+          <form
+            className={formClass.join(" ")}
+            noValidate
+            onSubmit={onSubmit}
+            aria-labelledby="rw-form-title"
+            toolname="contact_hamish"
+            tooldescription="Prepare an email message to Hamish Marshall Dawson regarding graduate AI/ML or software engineering roles, research, collaboration, or general inquiries. Submitting opens a pre-filled mailto draft."
+          >
             <div className="rw-form-head surface-ink u-micro" aria-hidden="true">
               <span>New message · to Hamish</span>
               <span className="rw-integrity">
@@ -228,6 +235,7 @@ export function Contact() {
                 id="name"
                 label="Name"
                 autoComplete="name"
+                toolparamdescription="Your name so Hamish knows who is writing."
                 value={fields.name}
                 onChange={onChange}
                 error={errors.name}
@@ -240,6 +248,7 @@ export function Contact() {
                 hint="so I can reply"
                 autoComplete="email"
                 inputMode="email"
+                toolparamdescription="Your reply email address."
                 value={fields.email}
                 onChange={onChange}
                 error={errors.email}
@@ -255,6 +264,7 @@ export function Contact() {
                         type="radio"
                         name="channel"
                         value={option.id}
+                        toolparamdescription="Topic of your inquiry: role, research, collab, or other."
                         checked={channel === option.id}
                         onChange={() => setChannel(option.id)}
                       />
@@ -270,6 +280,7 @@ export function Contact() {
                 hint="10 characters minimum"
                 multiline
                 rows={6}
+                toolparamdescription="Message body for Hamish (minimum 10 characters)."
                 value={fields.message}
                 onChange={onChange}
                 error={errors.message}

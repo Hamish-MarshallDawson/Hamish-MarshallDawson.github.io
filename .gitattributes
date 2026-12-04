@@ -1,0 +1,6 @@
+public/.well-known/** text eol=lf
+public/api/** text eol=lf
+public/index.md text eol=lf
+public/llms.txt text eol=lf
+public/robots.txt text eol=lf
+public/sitemap.xml text eol=lf

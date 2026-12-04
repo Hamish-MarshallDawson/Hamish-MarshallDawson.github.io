@@ -6,6 +6,7 @@ import "./styles/utilities.css";
 import "./App.css";
 import { SECTION_ALIASES, SECTION_IDS } from "./sections";
 import { useSectionRouter } from "./hooks/useSectionRouter";
+import { useWebMCP } from "./hooks/useWebMCP";
 import { activeColour, applyColour, storeColour } from "./styles/palette";
 import { GlitchTransition } from "./components/fx/Atmosphere";
 import { BootSequence, shouldBoot } from "./components/boot/BootSequence";
@@ -50,12 +51,16 @@ function App() {
   const [generation, setGeneration] = useState(0);
   const [colour, setColour] = useState(activeColour);
   const pending = useRef(null);
+  const openProjectRef = useRef(null);
 
   const { active, navigate } = useSectionRouter(SECTION_IDS, {
     ready: booted,
     aliases: SECTION_ALIASES,
     version: generation,
   });
+
+  const openProject = useCallback((id) => (openProjectRef.current ? openProjectRef.current(id) : false), []);
+  useWebMCP({ navigate, openProject });
 
   // Reaching Reach out puts the page into breach mode: the header row
   // inverts to ink over the signal-colour contact section (GlobalHUD.css).
@@ -135,7 +140,7 @@ function App() {
       <main key={generation} id="main" className="stage" tabIndex={-1}>
         <HeroBootSequence live={booted} />
         <ServiceLog />
-        <AIResearchVault />
+        <AIResearchVault openProjectRef={openProjectRef} />
         <Study />
         <BeyondCode />
         <Contact />

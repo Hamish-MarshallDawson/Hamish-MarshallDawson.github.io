@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "service": "hamishmarshalldawson-portfolio-api",
+  "version": "1.0.0",
+  "origin": "https://hamishmarshalldawson.com",
+  "updatedAt": "2026-12-04T15:11:16.470Z",
+  "endpoints": {
+    "portfolio": "https://hamishmarshalldawson.com/api/portfolio.json",
+    "projects": "https://hamishmarshalldawson.com/api/projects.json",
+    "openapi": "https://hamishmarshalldawson.com/api/openapi.json",
+    "docs": "https://hamishmarshalldawson.com/docs/api/",
+    "markdown": "https://hamishmarshalldawson.com/index.md",
+    "mcp": "https://hamishmarshalldawson.com/mcp"
+  }
+}

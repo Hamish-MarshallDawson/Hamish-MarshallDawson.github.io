@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-03-26",
+  "serverInfo": {
+    "name": "hamishmarshalldawson-portfolio",
+    "title": "Hamish Marshall Dawson Portfolio MCP Server",
+    "version": "1.0.0",
+    "description": "Read-only MCP server exposing Hamish Marshall Dawson's AI/ML and software engineering portfolio, projects, work experience, research, and education."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://hamishmarshalldawson.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "documentationUrl": "https://hamishmarshalldawson.com/docs/api/"
+}

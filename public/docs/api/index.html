@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API &amp; Agent Discovery Docs — Hamish Marshall Dawson</title>
+    <link rel="canonical" href="https://hamishmarshalldawson.com/docs/api/" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" type="application/linkset+json" />
+    <link rel="service-desc" href="/api/openapi.json" type="application/openapi+json" />
+    <link rel="alternate" href="/index.md" type="text/markdown" />
+    <style>
+      :root {
+        --ink: #0f1115;
+        --paper: #f6f5f0;
+        --signal: #1f1fff;
+        --rule: #d5d3ca;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.55;
+        padding: 2rem 1.25rem 4rem;
+      }
+      main { max-width: 54rem; margin: 0 auto; }
+      header { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; margin-bottom: 2rem; }
+      .kicker { color: var(--signal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+      h1 { margin: 0.25rem 0 0.5rem; font-size: 1.85rem; line-height: 1.2; }
+      h2 { margin-top: 2.25rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.35rem; font-size: 1.15rem; }
+      a { color: var(--signal); }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+      th, td { text-align: left; padding: 0.55rem 0.65rem; border: 1px solid var(--rule); vertical-align: top; }
+      th { background: #eceae1; }
+      pre {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 1rem;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        border-left: 4px solid var(--signal);
+      }
+      code { font-family: inherit; }
+      .badge { display: inline-block; background: var(--signal); color: #fff; padding: 0.1rem 0.45rem; font-size: 0.78rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="kicker">Machine-Readable Portfolio Interface</div>
+        <h1>Hamish Marshall Dawson — API &amp; Agent Docs</h1>
+        <p>Final-year MEng Software Engineering student at Heriot-Watt, University Prize winner (highest grade in my year) and AI/ML Engineer Intern at STMicroelectronics. I build perception-to-control robotics, publish human-robot interaction research and run quantised local AI pipelines on constrained hardware.</p>
+        <p><a href="/">← Back to interactive portfolio</a> · <a href="/cv.pdf">Download CV (PDF)</a> · <a href="/index.md">Markdown profile</a></p>
+      </header>
+
+      <section aria-labelledby="endpoints-heading">
+        <h2 id="endpoints-heading">Endpoints</h2>
+        <table>
+          <thead>
+            <tr><th>Endpoint</th><th>Method</th><th>Content-Type</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/api/portfolio.json</code></td><td>GET</td><td>application/json</td><td>Full portfolio dataset (profile, experience, projects, education, hackathons, toolkit).</td></tr>
+            <tr><td><code>/api/projects.json</code></td><td>GET</td><td>application/json</td><td>All 11 projects and 4 category definitions.</td></tr>
+            <tr><td><code>/api/status.json</code></td><td>GET</td><td>application/health+json</td><td>Service health and endpoint directory.</td></tr>
+            <tr><td><code>/api/openapi.json</code></td><td>GET</td><td>application/openapi+json</td><td>OpenAPI 3.1.0 specification.</td></tr>
+            <tr><td><code>/.well-known/api-catalog</code></td><td>GET</td><td>application/linkset+json</td><td>RFC 9727 API catalog linkset.</td></tr>
+            <tr><td><code>/</code> (with <code>Accept: text/markdown</code>) or <code>/index.md</code></td><td>GET</td><td>text/markdown</td><td>Complete Markdown version of the portfolio (includes <code>x-markdown-tokens</code>).</td></tr>
+            <tr><td><code>/mcp</code></td><td>POST</td><td>application/json</td><td>Streamable HTTP Model Context Protocol (MCP) JSON-RPC 2.0 server.</td></tr>
+            <tr><td><code>/.well-known/mcp/server-card.json</code></td><td>GET</td><td>application/json</td><td>MCP Server Card (SEP-1649) metadata.</td></tr>
+            <tr><td><code>/.well-known/agent-skills/index.json</code></td><td>GET</td><td>application/json</td><td>Agent Skills Discovery v0.2.0 index with SHA-256 digests.</td></tr>
+            <tr><td><code>/.well-known/ai-catalog.json</code></td><td>GET</td><td>application/json</td><td>Agentic Resource Discovery (ARD) manifest.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="mcp-heading">
+        <h2 id="mcp-heading">MCP Server &amp; WebMCP Browser Tools</h2>
+        <p>Remote agents can connect to <span class="badge">POST /mcp</span> (no authentication required, read-only). Browser-based agents visiting <a href="/">the homepage</a> also receive five imperative <code>document.modelContext</code> tools (<code>get_profile</code>, <code>list_projects</code>, <code>get_experience_and_education</code>, <code>navigate_section</code>, <code>open_project_dossier</code>) plus declarative WebMCP attributes on the contact form (<code>toolname="contact_hamish"</code>).</p>
+        <pre><code># Initialize MCP session
+curl -s -X POST https://hamishmarshalldawson.com/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"curl","version":"1.0"}}}'
+
+# List MCP tools
+curl -s -X POST https://hamishmarshalldawson.com/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+
+# Request Markdown representation of homepage
+curl -s -H 'Accept: text/markdown' https://hamishmarshalldawson.com/</code></pre>
+      </section>
+    </main>
+  </body>
+</html>

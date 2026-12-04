@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://hamishmarshalldawson.com/api",
+      "service-desc": [
+        {
+          "href": "https://hamishmarshalldawson.com/api/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://hamishmarshalldawson.com/docs/api/",
+          "type": "text/html"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://hamishmarshalldawson.com/api/status.json",
+          "type": "application/health+json"
+        }
+      ]
+    }
+  ]
+}

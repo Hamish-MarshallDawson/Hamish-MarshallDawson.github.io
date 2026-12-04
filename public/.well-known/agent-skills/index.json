@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "portfolio-research",
+      "type": "skill-md",
+      "description": "Read and query Hamish Marshall Dawson's AI/ML and software engineering projects, work experience, research publications, and CV via JSON, Markdown, or MCP.",
+      "url": "https://hamishmarshalldawson.com/.well-known/agent-skills/portfolio-research/SKILL.md",
+      "digest": "sha256:5aeab98e23e0f2f57485845557342042fb71cf15f3569d36b0febc9e533691bc"
+    },
+    {
+      "name": "contact-hamish",
+      "type": "skill-md",
+      "description": "Prepare an accurate, role- or collaboration-specific contact message for Hamish Marshall Dawson using the site's contact details or WebMCP contact form.",
+      "url": "https://hamishmarshalldawson.com/.well-known/agent-skills/contact-hamish/SKILL.md",
+      "digest": "sha256:c7398c8a74bac70c0bed41e7b61595b1a85073ef58924fb4fc9e17dd786256aa"
+    }
+  ]
+}

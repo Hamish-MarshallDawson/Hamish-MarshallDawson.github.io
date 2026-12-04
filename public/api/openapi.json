@@ -1,0 +1,209 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hamish Marshall Dawson — Portfolio API",
+    "version": "1.0.0",
+    "summary": "Read-only structured portfolio, project, and MCP endpoints for hamishmarshalldawson.com.",
+    "description": "Public, read-only JSON and Markdown endpoints exposing Hamish Marshall Dawson's AI/ML and software engineering portfolio, work experience, research publications, education, hackathons, and projects.",
+    "contact": {
+      "name": "Hamish Marshall Dawson",
+      "email": "hamishmarshalldawson@gmail.com",
+      "url": "https://hamishmarshalldawson.com/#reach-out"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hamishmarshalldawson.com",
+      "description": "Production site"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "getHomeOrMarkdown",
+        "summary": "Portfolio homepage (HTML or Markdown via Accept content negotiation)",
+        "description": "Returns HTML for browsers by default, or Markdown (Content-Type: text/markdown) when the client sends Accept: text/markdown.",
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "text/html",
+                "text/markdown"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Portfolio document in negotiated representation",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index.md": {
+      "get": {
+        "operationId": "getPortfolioMarkdown",
+        "summary": "Get full portfolio in Markdown",
+        "responses": {
+          "200": {
+            "description": "Full Markdown portfolio representation",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/portfolio.json": {
+      "get": {
+        "operationId": "getPortfolio",
+        "summary": "Get complete structured portfolio",
+        "responses": {
+          "200": {
+            "description": "Complete portfolio dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects.json": {
+      "get": {
+        "operationId": "listProjects",
+        "summary": "List portfolio projects and categories",
+        "responses": {
+          "200": {
+            "description": "Projects array and category metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status.json": {
+      "get": {
+        "operationId": "getApiStatus",
+        "summary": "Health and endpoint status",
+        "responses": {
+          "200": {
+            "description": "Service health status",
+            "content": {
+              "application/health+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pass"
+                      ]
+                    },
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "Model Context Protocol (Streamable HTTP) JSON-RPC 2.0 endpoint",
+        "description": "Read-only MCP server supporting initialize, ping, tools/list, tools/call (get_profile, list_projects, get_project, get_experience_and_education), resources/list, and resources/read.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "const": "2.0"
+                  },
+                  "id": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted for JSON-RPC notifications"
+          }
+        }
+      }
+    }
+  }
+}

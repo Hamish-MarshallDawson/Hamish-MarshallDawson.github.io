@@ -30,12 +30,26 @@ function categoryFromHash() {
 // dossier. A project shows once: featured ones are not repeated in the grid.
 // Tabs are a real tablist (roving focus, arrow keys) and each one is also a
 // route: #vault/robotics.
-export function AIResearchVault() {
+export function AIResearchVault({ openProjectRef } = {}) {
   const [category, setCategory] = useState(categoryFromHash);
   const [openId, setOpenId] = useState(null);
   const repos = useRepoTelemetry(profile.githubUser);
   const phone = useMediaQuery("(max-width: 767px)");
   const tabRefs = useRef({});
+
+  useEffect(() => {
+    if (!openProjectRef) return undefined;
+    openProjectRef.current = (id) => {
+      const found = vaultProjects.find((p) => p.id === id);
+      if (!found) return false;
+      if (!found.featured) setCategory("all");
+      setOpenId(id);
+      return true;
+    };
+    return () => {
+      openProjectRef.current = null;
+    };
+  }, [openProjectRef]);
 
   // Curated order and copy always win; GitHub only adds the repo link (for
   // projects without one) and the live readouts.

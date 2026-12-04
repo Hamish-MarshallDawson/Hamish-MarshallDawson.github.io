@@ -1,0 +1,324 @@
+{
+  "origin": "https://hamishmarshalldawson.com",
+  "updatedAt": "2026-12-04T15:11:16.470Z",
+  "count": 11,
+  "featuredCount": 6,
+  "categories": [
+    {
+      "id": "research",
+      "name": "Research",
+      "label": "Research & papers",
+      "blurb": "High-level AI research, academic write-ups and the studies behind them."
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "label": "Robotics & hardware",
+      "blurb": "Teleoperated systems, manipulators and the hardware they run on."
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "label": "Performance & latency",
+      "blurb": "Latency research, and making things run fast on small hardware."
+    },
+    {
+      "id": "ml",
+      "name": "ML & web",
+      "label": "ML pipelines & web",
+      "blurb": "Model pipelines, local agents and the web systems wired around them."
+    }
+  ],
+  "projects": [
+    {
+      "id": "tensoroom",
+      "name": "TensorRoom",
+      "repo": "TensorRoom",
+      "category": "Collaborative · 2026 – ongoing",
+      "categories": [
+        "ml"
+      ],
+      "description": "Redesign a real room by describing it. Diffusion, segmentation, and language models wired into one pipeline that edits the space you point it at. 31 GB of models (Qwen-Image-2.1, Grounding DINO, SAM) fit in 16 GB of VRAM through FP8/NF4 quantisation and GPU time-sharing, and renders take 17–26 s behind a FastAPI worker.",
+      "url": "https://github.com/Hamish-MarshallDawson/TensorRoom",
+      "tags": [
+        "Local models",
+        "Segmentation",
+        "RAG",
+        "LLM",
+        "Image diffusion",
+        "LoRA"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "Photograph a room, name the pieces you want to change and see them redrawn, with everything else left exactly as it was. It all runs on a local GPU.",
+        "facts": [
+          "31 GB of models in 16 GB of VRAM: FP8/NF4 quantisation, GPU time-sharing",
+          "Renders in 17–26 s behind a FastAPI worker, used from a phone",
+          "Anyone shown in a photo is refused before anything is stored"
+        ],
+        "demo": "tensoroom"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/tensoroom.png",
+      "alt": "TensorRoom logo, a wireframe cube"
+    },
+    {
+      "id": "bus",
+      "name": "Lothian Bus Display",
+      "repo": "Lothian-Api-Bus-Display",
+      "category": "Open source · C++ · Completed 2026",
+      "categories": [
+        "performance",
+        "robotics"
+      ],
+      "description": "A bus board for Edinburgh: live Lothian departures on a 3.5-inch touchscreen, from a Raspberry Pi 5 running C++17. I replaced the vendor's paint library with my own graphics layer: a canvas over an RGB565 frame buffer, anti-aliased text from fonts baked at build time, rounded shapes and alpha blending. Departures, timetables and live bus positions come from the Lothian open data API. Tap a departure to follow the bus on an OpenStreetMap map, with its lateness worked out from where it is against the timetable. A snapshot mode renders any screen to PNG from test data, so the screens were built and tested without the hardware.",
+      "url": "https://github.com/Hamish-MarshallDawson/Lothian-Api-Bus-Display",
+      "tags": [
+        "C++17",
+        "Raspberry Pi 5",
+        "SPI display",
+        "Novus API",
+        "OpenStreetMap",
+        "Embedded"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "Live Edinburgh bus times on a 3.5-inch touchscreen, run by my own C++ on a Raspberry Pi 5. Tap a bus to follow it on a map, or tap a route to hide it.",
+        "facts": [
+          "C++17 with my own graphics layer: anti-aliased text and fonts baked at build time",
+          "Into or out of city, worked out from the operator's own timetables",
+          "RGB565 frame buffer, alpha blending; PNG snapshots test screens with no hardware"
+        ],
+        "demo": "bus"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/bus-board.png",
+      "alt": "The bus board: live departures from Princes Street, into city"
+    },
+    {
+      "id": "localmind",
+      "name": "LocalMind",
+      "repo": "LocalMind",
+      "category": "Personal · 2026 – ongoing",
+      "categories": [
+        "ml",
+        "performance"
+      ],
+      "description": "A private vision-language assistant (Qwen3-VL 8B on a 16 GB RTX 5080) that lives on my own PC and answers from my phone. The front end runs on Proxmox behind Tailscale and wakes the GPU workstation with Wake-on-LAN when I message it, then lets it switch itself off again. It's a tool-using agent: RAG over my own documents, web search, voice in and out, and it can tailor a LaTeX CV to a job advert and compile it. Models, documents and chats stay on the machine.",
+      "url": "https://github.com/Hamish-MarshallDawson/LocalMind",
+      "tags": [
+        "VLM",
+        "Tool-using agent",
+        "RAG",
+        "Voice",
+        "Tailscale",
+        "Wake-on-LAN"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "A private assistant on my own PC that I can message from my phone. It wakes the GPU when I need it, searches my own documents and tailors a LaTeX CV to a job advert.",
+        "facts": [
+          "Qwen3-VL 8B on a 16 GB RTX 5080, context sized from free VRAM",
+          "Front end on Proxmox behind Tailscale; Wake-on-LAN boots the GPU",
+          "The PC switches itself off after ten idle minutes"
+        ],
+        "demo": "localmind"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/localmind.svg",
+      "alt": "LocalMind mark: an LM monogram on a square plate"
+    },
+    {
+      "id": "gyminit",
+      "name": "Gyminit",
+      "category": "Personal · 2026",
+      "categories": [
+        "performance"
+      ],
+      "description": "A free, ad-free gym tracker I built for a small group of friends. It installs on a phone like an app and logs strength and cardio quickly, even with no signal. I designed it offline-first, so your data lives on the phone; signing in with an emailed code adds an optional cloud backup. I also used it to practise multi-agent orchestration, directing a team of AI coding agents through the build.",
+      "url": "https://gyminit.hamishmdawson.workers.dev",
+      "tags": [
+        "React",
+        "TypeScript",
+        "PWA",
+        "Offline-first",
+        "Supabase",
+        "Cloudflare Workers"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "A free, ad-free gym tracker for my friends that installs on a phone and logs a workout even with no signal. Signed out, nothing leaves the device.",
+        "facts": [
+          "Data lives on the phone; sign in with an emailed code to back it up",
+          "Offline-first PWA on React, TypeScript and Cloudflare Workers",
+          "260+ unit tests, plus end-to-end checks at phone sizes"
+        ],
+        "demo": "gyminit"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/gyminit.png",
+      "alt": "Gyminit app icon"
+    },
+    {
+      "id": "poseidon",
+      "name": "Poseidon",
+      "repo": "Poseidon",
+      "category": "HackTheBurgh · Team lead · Nov 2026",
+      "categories": [
+        "ml"
+      ],
+      "description": "Live ship tracking that flags ships going quiet while other ships in the same area keep reporting. It merges AISStream's worldwide feed with Digitraffic's Finnish one, so a ship heard twice is stored once, and gives an analyst a short list of candidates, a risk order for each ship with its reasons, a replay and a shared team workspace. A flag is a prompt to review, not an accusation. It won MLH Best Use of ElevenLabs and was a finalist in the G-Research, Hudson River Trading and Metaview challenges. A route model trained on Danish Maritime Authority AIS estimates up to 24 hours ahead with 80% and 95% circles, and the go-dark ranking is weak and labelled so. I led the team of four at HackTheBurgh; each of us directed a coding agent in one repository.",
+      "url": "https://github.com/Hamish-MarshallDawson/Poseidon",
+      "tags": [
+        "React",
+        "MapLibre",
+        "Python",
+        "TimescaleDB",
+        "LightGBM"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "Watches live ship tracking and flags ships that go quiet while others in the same area keep reporting. A flag is a prompt to review, not an accusation.",
+        "facts": [
+          "Team lead of four, from brief to working demo in 24 hours",
+          "One evening replayed: 2,326 gaps, 654 candidates, 1,097 coverage gaps",
+          "Won MLH Best Use of ElevenLabs; finalist for G-Research, HRT, Metaview"
+        ],
+        "demo": "poseidon"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/poseidon.jpg",
+      "alt": "The Poseidon logo beside a tilted dark map of shipping around Denmark and the Baltic"
+    },
+    {
+      "id": "code-for-good",
+      "name": "50+ Network impact platform",
+      "short": "50+ Network",
+      "category": "Code for Good · JPMorganChase · Oct 2026",
+      "categories": [
+        "ml"
+      ],
+      "description": "A feedback and impact platform for the West Lothian 50+ Network, built in under 24 hours from brief to demo. Our team of five had never met before the hackathon, and I was lead front-end developer. We built it to the charity's own brief.",
+      "url": "https://github.com/glasgow26/Team-2",
+      "charity": {
+        "name": "West Lothian 50+ Network",
+        "url": "https://westlothian50plusnetwork.co.uk/"
+      },
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL + Drizzle",
+        "OpenRouter AI"
+      ],
+      "isFeatured": true,
+      "featured": {
+        "pitch": "A feedback and impact platform for a charity that supports people aged 50 and over. Members answer a short survey online, on paper or in a recorded conversation.",
+        "facts": [
+          "46 unit, integration and acceptance test suites; Docker Compose on AWS EC2",
+          "Two databases, AES-256-GCM, HMAC phone look-ups, no figure from under 5 people",
+          "AI form transcription; WCAG 2.2 checks on 11 survey screens, 20+ staff routes"
+        ],
+        "demo": "codeforgood"
+      },
+      "image": "https://hamishmarshalldawson.com/projects/optimized/codeforgood.jpg",
+      "alt": "West Lothian 50+ Network logo"
+    },
+    {
+      "id": "dissertation",
+      "name": "Language based control for Robotic Arm Object Swapping",
+      "repo": "Language-Commands-for-a-Robotic-arm-using-Object-Recognition-",
+      "category": "Dissertation · 89/100",
+      "categories": [
+        "research",
+        "robotics",
+        "ml"
+      ],
+      "description": "A robotic arm that takes a spoken instruction and carries it out, multi-step commands included. OpenCV handles perception, a visual-action model drives manipulation, and an LLM with speech recognition sits on top. The whole pipeline runs locally, under 4GB of VRAM.",
+      "tags": [
+        "VLA",
+        "LLM",
+        "ASR",
+        "OpenCV",
+        "Model training"
+      ],
+      "isFeatured": false,
+      "image": "https://hamishmarshalldawson.com/projects/optimized/dissertation.webp",
+      "alt": "Overhead camera view of the arm's workspace, each detected object boxed and labelled with its target coordinates"
+    },
+    {
+      "id": "hri",
+      "name": "Trust in Teleoperation Robotics Study",
+      "category": "HRI research · British HCI 2026",
+      "categories": [
+        "robotics",
+        "research",
+        "performance"
+      ],
+      "description": "Research internship on how input latency changes an operator's trust in a teleoperated robot. I designed and ran a 12-participant study, built the Linux and ROS simulation environment used to test a TIAGo dual-arm robot under controlled delay, and presented at the EPSRC Executive Showcase. It was a within-subjects study across five latency levels and two maze configurations, and the first-author paper is published at British HCI 2026 (DOI 10.14236/ewic/BRITCHI26.44). The work secured continuation funding.",
+      "tags": [
+        "ROS1/2",
+        "User study",
+        "Experimental design",
+        "Publication"
+      ],
+      "isFeatured": false,
+      "image": "https://hamishmarshalldawson.com/projects/optimized/hri.jpg",
+      "alt": "A TIAGo robot swinging its arm over a taped-out table with Lego towers"
+    },
+    {
+      "id": "iteration-inc",
+      "name": "Iteration Inc",
+      "repo": "iteration-inc",
+      "category": "Team lead · 2024–2025",
+      "categories": [
+        "ml"
+      ],
+      "description": "A deployed serverless smart care-home platform. I led a team of 8 engineers through build and release, and owned authentication, device settings and the energy-saving recommendations, with accessible design for older users as the priority. Carer and resident user studies shaped the UX.",
+      "url": "https://iteration-inc.vercel.app/",
+      "tags": [
+        "Serverless",
+        "Authentication",
+        "Accessibility",
+        "Full-stack"
+      ],
+      "isFeatured": false,
+      "image": "https://hamishmarshalldawson.com/projects/optimized/iterationinc.png",
+      "alt": "Iteration Inc sign-in screen with the platform's logo"
+    },
+    {
+      "id": "minecraft-agent",
+      "name": "Minecraft Companion Agent",
+      "category": "Conversational agents coursework",
+      "categories": [
+        "ml",
+        "performance"
+      ],
+      "description": "A group-built in-game helper for Minecraft that runs entirely on the local machine. It watches what the player is doing, answers questions, and warns them about danger before it reaches them — no cloud calls anywhere in the loop. My part was the low-latency text-to-speech that lets it talk back in real time.",
+      "url": "https://github.com/CordlessGnu/F21caGames2",
+      "tags": [
+        "LLM",
+        "VLM",
+        "Whisper",
+        "Local models",
+        "TTS"
+      ],
+      "isFeatured": false,
+      "image": "https://hamishmarshalldawson.com/projects/optimized/minecraft.webp",
+      "alt": "Minecraft grass block"
+    },
+    {
+      "id": "bonin-loot",
+      "name": "Bonin' Loot",
+      "category": "Games programming coursework",
+      "categories": [
+        "performance"
+      ],
+      "description": "A game built in C# and Unity for the Games Programming coursework: procedurally generated levels, hundreds of item combinations and three boss fights. Published on itch.io and playable in the browser.",
+      "url": "https://hamishmad.itch.io/bonin-loot",
+      "tags": [
+        "C#",
+        "Unity",
+        "Procedural generation"
+      ],
+      "isFeatured": false,
+      "image": "https://hamishmarshalldawson.com/projects/optimized/BoninLoot.webp",
+      "alt": "Bonin' Loot title art: a crowned skeleton on a treasure chest surrounded by coins and gold"
+    }
+  ]
+}

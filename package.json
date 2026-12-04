@@ -12,12 +12,16 @@
     "react-scripts": "5.0.1"
   },
   "scripts": {
+    "generate:agent-assets": "node --no-warnings scripts/generate-agent-assets.mjs",
+    "prebuild": "npm run generate:agent-assets",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:worker": "node --test worker/worker.test.mjs",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build -t",
+    "deploy:worker": "npm run build && npx wrangler deploy"
   },
   "eslintConfig": {
     "extends": [
@@ -38,6 +42,7 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.1.1"
+    "gh-pages": "^6.1.1",
+    "wrangler": "^4.171.0"
   }
 }
